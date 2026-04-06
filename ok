@@ -1,0 +1,64 @@
+@model QLCAFE.Models.KhuyenMai
+@{
+    ViewBag.Title = "Chỉnh sửa Khuyến Mãi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-primary">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-edit"></i> CHỈNH SỬA KHUYẾN MÃI</h4>
+                </div>
+                <div class="card-body">
+                    <form action="/KhuyenMai/Edit" method="post">
+                        <input type="hidden" name="MaKM" value="@Model.MaKM" />
+
+                        <div class="mb-3">
+                            <label class="fw-bold">Tên chương trình:</label>
+                            <input type="text" name="TenChuongTrinh" class="form-control" value="@Model.TenChuongTrinh" required />
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="fw-bold">Mã Code (Nhập khi thanh toán):</label>
+                                <input type="text" name="MaCode" class="form-control text-uppercase" value="@Model.MaCode" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="fw-bold">Loại giảm giá:</label>
+                                <select name="LoaiGiamGia" class="form-select">
+                                    <option value="0" @(Model.LoaiGiamGia == 0 ? "selected" : "")>Giảm theo %</option>
+                                    <option value="1" @(Model.LoaiGiamGia == 1 ? "selected" : "")>Giảm thẳng tiền (VNĐ)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="fw-bold">Giá trị giảm:</label>
+                            <input type="number" name="GiaTriGiam" class="form-control text-danger fw-bold" min="1" value="@Model.GiaTriGiam" required />
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label class="fw-bold">Ngày bắt đầu:</label>
+                                <input type="date" name="NgayBatDau" class="form-control" 
+                                       value="@(Model.NgayBatDau.HasValue ? Model.NgayBatDau.Value.ToString("yyyy-MM-dd") : "")" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="fw-bold">Ngày kết thúc:</label>
+                                <input type="date" name="NgayKetThuc" class="form-control" 
+                                       value="@(Model.NgayKetThuc.HasValue ? Model.NgayKetThuc.Value.ToString("yyyy-MM-dd") : "")" required />
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="/KhuyenMai/Index" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Quay lại</a>
+                            <button type="submit" class="btn btn-primary fw-bold"><i class="fas fa-save"></i> LƯU CẬP NHẬT</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
